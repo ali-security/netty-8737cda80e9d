@@ -1026,15 +1026,6 @@ public abstract class HttpObjectDecoder extends ByteToMessageDecoder {
 
         aStart = findNonSPLenient(sb, 0);
         aEnd = findSPLenient(sb, aStart);
-        // The first token (the method of a request) must not carry control or whitespace characters, as
-        // HttpMethod would trim them away (e.g. "GET\0" would otherwise be decoded as GET).
-        for (int i = aStart; i < aEnd; i++) {
-            char c = sb.charAtUnsafe(i);
-            if (isControlOrWhitespaceAsciiChar(c)) {
-                throw new IllegalArgumentException(
-                        "Illegal character in request line: 0x" + Integer.toHexString(c));
-            }
-        }
 
         bStart = findNonSPLenient(sb, aEnd);
         bEnd = findSPLenient(sb, bStart);
